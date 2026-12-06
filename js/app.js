@@ -35,7 +35,7 @@ function addFiles(list) {
   for (const f of incoming) {
     const relPath = f.webkitRelativePath || f.name;
     if (state.files.some(x => x.relPath === relPath && x.size === f.size)) continue;
-    const status = state.licensed || freeSlot || CONFIG.watermarkFree ? 'waiting' : 'locked';
+    const status = state.licensed || freeSlot ? 'waiting' : 'locked'; // gratuit : 1 fichier par dépôt ; dossiers entiers = Batch Pass
     freeSlot = false;
     state.files.push({ file: f, name: f.name, relPath, size: f.size, status, pdf: null, note: status === 'locked' ? 'Included in the Batch Pass' : '' });
   }
@@ -112,7 +112,7 @@ function render() {
     li.append(name, meta, status);
     if (item.status === 'done') {
       const b = Object.assign(document.createElement('button'), { className: 'btn small', textContent: 'Download PDF' });
-      b.onclick = () => { download(`${item.name.replace(/\.pub$/i, '')}.pdf`, item.pdf, 'application/pdf'); track('pdf-download'); };
+      b.onclick = () => { download(`${item.name.replace(/\.pub$/i, '')}.pdf`, item.pdf, 'application/pdf'); track('pdf-download'); if (!state.licensed) { state.downloaded = true; render(); } };
       li.append(b);
     } else if (item.status === 'locked') {
       const b = Object.assign(document.createElement('button'), { className: 'btn small ghost', textContent: 'Unlock' });
@@ -132,6 +132,10 @@ function render() {
   all.hidden = !state.licensed || done < 2;
   all.textContent = `Download all ${done} as ZIP`;
   $('#license-state').textContent = state.licensed ? 'Batch Pass active on this browser.' : '';
+  const up = $('#upsell');
+  const show = !state.licensed && state.downloaded && locked === 0;
+  if (show && up.hidden) track('upsell-show');
+  up.hidden = !show;
 }
 
 function init() {
@@ -144,6 +148,7 @@ function init() {
   }
   $('#have-code').onclick = openPaywall;
   $('#unlock-all').onclick = openPaywall;
+  $('#upsell-btn').onclick = () => { track('upsell-click'); openPaywall(); };
   $('#pick').onchange = e => addFiles(e.target.files);
   $('#pick-folder').onchange = e => addFiles(e.target.files);
   $('#download-all').onclick = downloadAll;
