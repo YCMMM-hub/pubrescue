@@ -1,5 +1,5 @@
 // Service worker : met l'app en cache pour fonctionner hors ligne après la première visite.
-const CACHE = 'pubrescue-v3';
+const CACHE = 'pubrescue-v4';
 const ASSETS = ['./', './index.html', './css/app.css', './js/app.js', './js/engine.js', './js/render.js', './js/license.js',
   './engine/pubengine.mjs', './engine/pubengine.wasm', './js/track.js', './js/metafile.js', './vendor/WMFJS.bundle.min.js', './vendor/EMFJS.bundle.min.js', './img/example-result.png', './vendor/pdf-lib.esm.min.js', './vendor/fflate.js', './manifest.webmanifest', './icons/icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())));
