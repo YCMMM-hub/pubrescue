@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to Open a .pub File Without Publisher: 4 Ways Compared (2026)</title>
+<title>How to Open a .pub File Without Publisher: 5 Ways Compared (2026)</title>
 <meta name="description" content="Open a .pub file without Microsoft Publisher: convert it to PDF in your browser. Free, nothing uploaded, works on Mac, Windows, Chromebook and Linux.">
 <link rel="canonical" href="https://ycmmm-hub.github.io/pubrescue/open-pub-file-without-publisher.html">
 <link rel="icon" href="icons/icon-192.png">
@@ -42,37 +42,64 @@
   ]
 }
 </script>
+<link rel="alternate" hreflang="en" href="https://ycmmm-hub.github.io/pubrescue/open-pub-file-without-publisher.html">
+<link rel="alternate" hreflang="de" href="https://ycmmm-hub.github.io/pubrescue/pub-datei-oeffnen-ohne-publisher.html">
+<link rel="alternate" hreflang="fr" href="https://ycmmm-hub.github.io/pubrescue/ouvrir-fichier-publisher-sans-publisher.html">
+<link rel="alternate" hreflang="x-default" href="https://ycmmm-hub.github.io/pubrescue/open-pub-file-without-publisher.html">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="index.html" style="text-decoration:none;color:inherit">PubRescue</a><nav><a href="index.html#tool">Convert a file</a><a href="index.html#pricing">Pricing</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="index.html" style="text-decoration:none;color:inherit">PubRescue</a><nav><a href="index.html#tool">Convert a file</a><a href="index.html#pricing">Pricing</a><a data-store href="https://chromewebstore.google.com/detail/pubrescue-%E2%80%94-publisher-pub/paodkglhhfpeociadchenpgfdghddlbd" rel="noopener">Chrome extension</a></nav></div></header>
 <main class="wrap article">
 <h1>How to open or view a .pub file without Publisher</h1>
 <p>A <b>.pub</b> file is a <b>Microsoft Publisher</b> document. Since Microsoft retired Publisher from Microsoft&nbsp;365 in October&nbsp;2026, many people are stuck with .pub files they can no longer open — Word, Google&nbsp;Docs and Mac Preview all refuse them.</p>
 <p>The simplest and safest fix is to <b>convert the file to PDF right in your browser</b>. Nothing to install, and your file is <b>never uploaded to a server</b>.</p>
 
-<div class="cta"><b>Open your .pub file now</b> — free, with a small footer line, your file never leaves your device. <a class="btn small" href="index.html#tool">Open the converter</a></div>
+<section id="tool" class="tool" aria-label="Converter">
+  <label id="drop" class="drop" for="pick">
+    <span class="drop-title">Drop your .pub file here</span>
+    <span class="drop-sub">or click to choose. It opens as a PDF, on this page, without being uploaded</span>
+    <input id="pick" type="file" accept=".pub" multiple hidden>
+  </label>
+  <div class="tool-actions">
+    <label class="btn ghost">Choose a whole folder<input id="pick-folder" type="file" webkitdirectory multiple hidden></label>
+    <button id="unlock-all" class="btn" hidden>Convert all — Batch Pass</button>
+    <button id="download-all" class="btn" hidden>Download all as ZIP</button>
+  </div>
+  <p id="summary" class="summary" aria-live="polite"></p>
+  <p id="skipped" class="summary"></p>
+  <ul id="files" class="files"></ul>
+  <p id="license-state" class="ok-msg"></p>
+  <p id="upsell" class="upsell" hidden>More .pub files? Drop the whole folder and get every PDF in one ZIP, without the footer line. <button id="upsell-btn" class="btn small">Batch Pass — <span class="price-copy">€9</span> once</button></p>
+  <p class="tool-note">Free, one file at a time, with a small footer line on each page. Whole folders without the footer: <a id="buy" href="#" target="_blank" rel="noopener">Batch Pass, €9 once</a> · <button id="have-code" class="link">I already have a code</button></p>
+</section>
+
 
 <h2>Step by step</h2>
 <ol>
-<li>Open <a href="index.html">PubRescue</a> in any browser (Chrome, Edge, Safari or Firefox).</li>
-<li>Drag your .pub file onto the page, or click to pick it from your device.</li>
+<li>Stay on this page: the converter is just above. Any current browser works (Chrome, Edge, Safari or Firefox).</li>
+<li>Drag your .pub file into the box, or click to pick it from your device.</li>
 <li>After about a second, click <b>Download PDF</b>. It opens in your usual viewer and you can save it anywhere.</li>
 </ol>
 <p>The conversion runs <b>inside your browser</b>: the file stays on your device. That is what sets PubRescue apart from the usual online converters.</p>
 
-<h2>The 4 ways compared</h2>
+<h2>The 5 ways compared</h2>
 <table>
 <thead><tr><th>Method</th><th>Cost</th><th>Install?</th><th>File uploaded?</th><th>Layout fidelity</th></tr></thead>
 <tbody>
 <tr><td>PubRescue (browser)</td><td>Free, €9 once to remove footer</td><td>No</td><td>No</td><td>Good for text and images</td></tr>
 <tr><td>Online converter sites</td><td>Usually free</td><td>No</td><td><b>Yes</b></td><td>Varies</td></tr>
 <tr><td>LibreOffice Draw</td><td>Free</td><td>Yes, several hundred MB</td><td>No</td><td>Most files; complex layouts can shift</td></tr>
+<tr><td>Affinity (Windows, Mac)</td><td>See Canva's Affinity site</td><td>Yes</td><td>No</td><td>Editable; per Affinity, tables become text and some borders and clip art are lost</td></tr>
 <tr><td>Windows PC with Publisher</td><td>Needs an existing licence</td><td>Already installed</td><td>No</td><td>Exact</td></tr>
 </tbody>
 </table>
 
+<h2>Will my file open? What we measured</h2>
+<p>We collected 15 real Publisher files attached to reports on the public LibreOffice bug tracker (files people had trouble with, so not an easy sample) and ran them through this converter on 24 November 2026: <b>14 opened as a PDF and 1 showed an error message</b>. Text, tables, shapes and most pictures come through. Fonts are replaced by standard fonts, and some advanced drawings (EMF+) or rotated items can be missing, so look at the PDF before you throw anything away.</p>
+
 <h2>What about the alternatives?</h2>
 <ul>
+<li><b>Affinity</b>: if you want to keep <i>editing</i> the document rather than read it, Affinity says it <a href="https://www.affinity.studio/microsoft-publisher-alternative-for-teams" rel="noopener">opens .pub files directly on PC and Mac</a>, as editable text and pictures. It cannot save back to .pub. We have not tested its results ourselves.</li>
 <li><b>Free online converters</b>: they work, but they <b>upload your file to their servers</b>. Not ideal for a personal letter, a newsletter or a company document.</li>
 <li><b>LibreOffice</b>: free, but it's a full office suite to install; it opens most .pub files in Draw (<i>File › Open</i>, then <i>File › Export as PDF</i>), though complex layouts can shift.</li>
 <li><b>A Windows PC that still has Publisher</b>: if you can borrow one, <i>File&nbsp;› Save As&nbsp;› PDF</i> works — but Publisher is gone from Microsoft&nbsp;365 and never existed on Mac.</li>
@@ -104,8 +131,23 @@
 <p>Yes. It runs in the mobile browser on iPhone and Android.</p>
 
 <div class="cta"><b>Ready?</b> <a class="btn small" href="index.html#tool">Open the converter</a></div>
+<aside class="install"><span><b>PubRescue</b> · Open .pub files straight from Chrome.</span><a class="btn small" data-store href="https://chromewebstore.google.com/detail/pubrescue-%E2%80%94-publisher-pub/paodkglhhfpeociadchenpgfdghddlbd" rel="noopener">Install — free</a></aside>
 </main>
 <footer class="wrap foot"><p>PubRescue is not affiliated with Microsoft. Publisher is a trademark of Microsoft Corporation. <a href="legal.html">Legal notice &amp; privacy</a></p></footer>
+<div id="paywall" class="modal" hidden>
+  <div class="card" role="dialog" aria-labelledby="pw-title">
+    <h2 id="pw-title">Convert the whole folder in one go</h2>
+    <p>The free version converts one file at a time, with a small footer line on each page. The <b>Batch Pass</b> converts every file you drop, without the footer line, and gives you one ZIP with your folders kept — one payment, no subscription, 30-day refund.</p>
+    <a id="paywall-buy" class="btn" href="#" target="_blank" rel="noopener">Buy for <span class="price-copy">€9</span></a>
+    <form id="activate">
+      <label for="code">Already paid? Enter the activation code shown after payment:</label>
+      <div class="row"><input id="code" autocomplete="off" spellcheck="false" placeholder="PUBR-XXXX-XXXX"><button class="btn ghost" type="submit">Activate</button></div>
+      <p id="code-msg" class="code-msg" aria-live="polite"></p>
+    </form>
+    <button id="close-paywall" class="link">Not now</button>
+  </div>
+</div>
+<script type="module" src="js/app.js"></script>
 <script type="module" src="js/track.js"></script>
 </body>
 </html>

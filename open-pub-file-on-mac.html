@@ -15,19 +15,37 @@
   "mainEntity": [
     { "@type": "Question", "name": "Can a Mac open a .pub file?", "acceptedAnswer": { "@type": "Answer", "text": "Not with built-in apps. Microsoft Publisher was only ever made for Windows, and Pages, Preview, Keynote and Word for Mac do not read .pub files. Convert the file to PDF in your browser, or open it with LibreOffice." } },
     { "@type": "Question", "name": "Is there Microsoft Publisher for Mac?", "acceptedAnswer": { "@type": "Answer", "text": "No. Publisher was never released for macOS, and Microsoft retired Publisher from Microsoft 365 in October 2026." } },
-    { "@type": "Question", "name": "Can I edit a .pub file on a Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Not as a .pub file. Convert it to PDF first, then edit the text in Word for Mac or recreate the layout in Pages, Canva or Affinity. Expect some layout adjustments." } }
+    { "@type": "Question", "name": "Can I edit a .pub file on a Mac?", "acceptedAnswer": { "@type": "Answer", "text": "You cannot save changes back to .pub. Affinity says it opens .pub files as editable documents; otherwise convert the file to PDF and edit the text in Word for Mac. Expect some layout adjustments." } }
   ]
 }
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="logo" href="index.html" style="text-decoration:none;color:inherit">PubRescue</a><nav><a href="index.html#tool">Convert a file</a><a href="index.html#pricing">Pricing</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="logo" href="index.html" style="text-decoration:none;color:inherit">PubRescue</a><nav><a href="index.html#tool">Convert a file</a><a href="index.html#pricing">Pricing</a><a data-store href="https://chromewebstore.google.com/detail/pubrescue-%E2%80%94-publisher-pub/paodkglhhfpeociadchenpgfdghddlbd" rel="noopener">Chrome extension</a></nav></div></header>
 <main class="wrap article">
 <h1>How to open a .pub file on a Mac</h1>
-<p>You double-click a <b>.pub</b> file on your Mac and nothing useful happens: macOS asks which app to use, or Pages says the format is not supported. That is expected. A .pub file is a <b>Microsoft Publisher</b> document, and Publisher was only ever made for Windows. No Mac app from Apple or Microsoft reads it.</p>
+<p>You double-click a <b>.pub</b> file on your Mac and nothing useful happens: macOS asks which app to use, or Pages says the format is not supported. That is expected. A .pub file is a <b>Microsoft Publisher</b> document, and Publisher was only ever made for Windows. No app from Apple or Microsoft reads it on a Mac.</p>
 <p>The fix is to turn the .pub file into a <b>PDF</b>, which every Mac opens in Preview. Here are the three ways that actually work on macOS, from fastest to slowest.</p>
 
-<div class="cta"><b>Fastest way</b> — convert in Safari or Chrome, free, nothing uploaded. <a class="btn small" href="index.html#tool">Open the converter</a></div>
+<section id="tool" class="tool" aria-label="Converter">
+  <label id="drop" class="drop" for="pick">
+    <span class="drop-title">Drop your .pub file here</span>
+    <span class="drop-sub">or click to choose. It opens as a PDF, on this page, without being uploaded</span>
+    <input id="pick" type="file" accept=".pub" multiple hidden>
+  </label>
+  <div class="tool-actions">
+    <label class="btn ghost">Choose a whole folder<input id="pick-folder" type="file" webkitdirectory multiple hidden></label>
+    <button id="unlock-all" class="btn" hidden>Convert all — Batch Pass</button>
+    <button id="download-all" class="btn" hidden>Download all as ZIP</button>
+  </div>
+  <p id="summary" class="summary" aria-live="polite"></p>
+  <p id="skipped" class="summary"></p>
+  <ul id="files" class="files"></ul>
+  <p id="license-state" class="ok-msg"></p>
+  <p id="upsell" class="upsell" hidden>More .pub files? Drop the whole folder and get every PDF in one ZIP, without the footer line. <button id="upsell-btn" class="btn small">Batch Pass — <span class="price-copy">€9</span> once</button></p>
+  <p class="tool-note">Free, one file at a time, with a small footer line on each page. Whole folders without the footer: <a id="buy" href="#" target="_blank" rel="noopener">Batch Pass, €9 once</a> · <button id="have-code" class="link">I already have a code</button></p>
+</section>
+
 
 <h2>Which Mac apps can open a .pub file?</h2>
 <table>
@@ -38,14 +56,15 @@
 <tr><td>Word, PowerPoint for Mac</td><td>No</td></tr>
 <tr><td>Microsoft Publisher</td><td>Never released for Mac</td></tr>
 <tr><td>LibreOffice Draw (free download)</td><td>Yes, most files, read-only layout</td></tr>
+<tr><td>Affinity (from Canva)</td><td>Yes, <a href="https://www.affinity.studio/microsoft-publisher-alternative-for-teams" rel="noopener">according to Affinity</a>, as an editable document (not tested by us)</td></tr>
 <tr><td>PubRescue in your browser</td><td>Yes, converts to PDF</td></tr>
 </tbody>
 </table>
 
 <h2>1. Convert it in your browser (about 1 minute)</h2>
 <ol>
-<li>Open <a href="index.html">PubRescue</a> in Safari, Chrome or Firefox.</li>
-<li>Drag the .pub file from Finder onto the page, or click to choose it.</li>
+<li>Use the converter at the top of this page, in Safari, Chrome or Firefox.</li>
+<li>Drag the .pub file from Finder into the box, or click to choose it.</li>
 <li>Click <b>Download PDF</b>. The PDF lands in your Downloads folder and opens in Preview.</li>
 </ol>
 <p>The conversion runs on your Mac, inside the browser: <b>the file is never uploaded</b>. That matters for invoices, newsletters or anything with names and addresses. It is free; each free PDF carries a small footer line, and a one-time €9 Batch Pass removes it and converts a whole folder into one ZIP.</p>
@@ -66,7 +85,7 @@
 <p>Many websites convert .pub to PDF, but they <b>upload your file to their servers</b> to do it. For a flyer that is fine; for a document with personal or company data, prefer a converter that runs locally.</p>
 
 <h2>Editing the content afterwards</h2>
-<p>There is no way to keep editing a .pub file on a Mac. Once you have the PDF, open it in Word for Mac to edit the text, or rebuild the layout in Pages, Canva or Affinity using the PDF as a reference. If you have many old .pub files, convert them all to PDF now so you keep a readable archive.</p>
+<p>You cannot save changes back into a .pub file on a Mac. To edit, you have two routes: open the .pub directly in Affinity, which says it imports the text, images and layout (tables arrive as text, decorative borders are lost), or convert to PDF and open the PDF in Word for Mac to edit the text. If you have many old .pub files, convert them all to PDF now so you keep a readable archive.</p>
 
 <h2>Other devices</h2>
 <ul>
@@ -77,8 +96,23 @@
 </ul>
 
 <div class="cta"><b>Convert a .pub file now</b> — free, with a small footer line, your file never leaves your Mac. <a class="btn small" href="index.html#tool">Open the converter</a></div>
+<aside class="install"><span><b>PubRescue</b> · Open .pub files straight from Chrome.</span><a class="btn small" data-store href="https://chromewebstore.google.com/detail/pubrescue-%E2%80%94-publisher-pub/paodkglhhfpeociadchenpgfdghddlbd" rel="noopener">Install — free</a></aside>
 </main>
 <footer class="wrap foot"><p>PubRescue is not affiliated with Microsoft. <a href="legal.html">Legal notice &amp; privacy</a></p></footer>
+<div id="paywall" class="modal" hidden>
+  <div class="card" role="dialog" aria-labelledby="pw-title">
+    <h2 id="pw-title">Convert the whole folder in one go</h2>
+    <p>The free version converts one file at a time, with a small footer line on each page. The <b>Batch Pass</b> converts every file you drop, without the footer line, and gives you one ZIP with your folders kept — one payment, no subscription, 30-day refund.</p>
+    <a id="paywall-buy" class="btn" href="#" target="_blank" rel="noopener">Buy for <span class="price-copy">€9</span></a>
+    <form id="activate">
+      <label for="code">Already paid? Enter the activation code shown after payment:</label>
+      <div class="row"><input id="code" autocomplete="off" spellcheck="false" placeholder="PUBR-XXXX-XXXX"><button class="btn ghost" type="submit">Activate</button></div>
+      <p id="code-msg" class="code-msg" aria-live="polite"></p>
+    </form>
+    <button id="close-paywall" class="link">Not now</button>
+  </div>
+</div>
+<script type="module" src="js/app.js"></script>
 <script type="module" src="js/track.js"></script>
 </body>
 </html>

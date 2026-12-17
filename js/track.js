@@ -21,4 +21,5 @@ export function trackPageview() {
   } catch { /* idem */ }
 }
 
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[data-store]')) track('store-click'); });
 trackPageview();

@@ -86,3 +86,15 @@ section { margin: 40px 0; }
 .article th{background:#f5f5f5}
 .upsell { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--drop); color: var(--text); border: 1px solid var(--accent); }
 .upsell .btn { margin-left: 8px; }
+
+/* Chrome Web Store link */
+.install { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 28px 0; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.tool-note { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+.tool-note .link { padding: 0; }
+.article .tool { margin: 20px 0 28px; }
+.article table { display: block; overflow-x: auto; }
+.article th, .article td { border-color: var(--line); }
+.article th { background: var(--surface); }
+.article pre { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 13px; }
+@media (pointer: coarse) { .install { display: none; } }
